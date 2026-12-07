@@ -54,6 +54,31 @@ def install(source, target, executable=False):
 def checked_target(path):
     assert path.resolve().is_relative_to(SRC), path
 
+def ensure_owned_directory(path):
+    """Preserve a pre-existing package before taking ownership of its path."""
+    checked_target(path)
+    marker = path / '.dual-local-owner'
+    if path.exists():
+        if path.is_symlink() or not path.is_dir():
+            raise RuntimeError(f'Expected a real package directory: {path}')
+        owned = (marker.is_file() and not marker.is_symlink()
+                 and marker.read_text() == 'dual-20261207\n')
+        if not owned:
+            backup_root = ROOT / 'dual-backups-20261207'
+            assert backup_root.resolve().is_relative_to(ROOT)
+            assert not backup_root.resolve().is_relative_to(SRC)
+            backup_root.mkdir(exist_ok=True)
+            backup = backup_root / path.name
+            sequence = 0
+            while backup.exists() or backup.is_symlink():
+                sequence += 1
+                backup = backup_root / f'{path.name}.legacy-{sequence:03d}'
+            path.rename(backup)
+            print('STAGE preserved-existing-package', path.name, backup, flush=True)
+    path.mkdir(exist_ok=True)
+    marker.write_text('dual-20261207\n')
+    return path
+
 def archive(name):
     p = BUNDLE / 'downloads' / name
     assert hashlib.sha256(p.read_bytes()).hexdigest() == ASSETS[name], name
@@ -137,13 +162,7 @@ def main():
         str(SRC / 'feeds/luci/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js'),
         str(turbo / 'htdocs/luci-static/resources/view/turboacc.js'))
 
-    ds = SRC / 'package/custom-apps/daestudio-local'
-    checked_target(ds)
-    if ds.exists():
-        assert (ds / '.dual-local-owner').is_file()
-    else:
-        ds.mkdir()
-    (ds / '.dual-local-owner').write_text('dual-20261207\n')
+    ds = ensure_owned_directory(SRC / 'package/custom-apps/daestudio-local')
     install(HERE / 'daestudio.Makefile', ds / 'Makefile')
     for source, target in {
         'daed-next.init': 'daed-next.init', 'dae-next.init': 'dae-next.init',

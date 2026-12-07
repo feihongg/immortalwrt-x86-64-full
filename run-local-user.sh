@@ -18,6 +18,7 @@ rsync -rlt --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r "$source_bundle/" "$bundle/"
 cd "$bundle"
 sha256sum -c bundle.sha256 >/dev/null
 python3 build/test-guard.py
+python3 build/test-prepare.py
 python3 build/fetch-inputs.py
 python3 build/prepare.py
 cd "$root/openwrt"

@@ -2,6 +2,8 @@
 
 此目录使用本机 WSL `ImmortalWrtBuild` 中的源码及工具链缓存，构建两个 x86-64 UEFI SquashFS 镜像：有 Docker、无 Docker。没有 GitHub Actions 工作流。
 
+已有的 DaeStudio 本地软件包目录会先完整移到 `/home/owbuild/immortalwrt-full/dual-backups-20261207/`，再创建新版目录；重复运行保留先前备份。
+
 双击 `Start-LocalBuild.cmd` 启动。脚本会检查构建输入的 SHA-256，按需从 Ubuntu 官方软件源补充本地测试工具，再以 `owbuild` 用户编译。不会刷写任何实体路由器或 PVE 虚拟机。
 
 本地编译日志：`E:\ImmortalWrt-Build\dual-20261207\build.log`。
