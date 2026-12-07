@@ -1,0 +1,10 @@
+Observed on 2026-12-07, OpenWrt 192.168.5.1, PVE router VM 101:
+CPU: Intel Pentium Silver J5005 @ 1.50 GHz
+eth0, eth1, eth2, eth3:
+  PCI vendor: 0x10ec
+  PCI device: 0x8125
+  driver: r8125
+  version: 9.016.01-NAPI-RSS
+  ethtool -k: hw-tc-offload: off [fixed]
+Checksum, TSO, GSO and GRO are separate NIC features and are retained.
+Firmware policy: omit hardware flow offload UI; unset its saved configuration.

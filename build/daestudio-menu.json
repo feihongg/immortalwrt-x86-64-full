@@ -1,0 +1,8 @@
+{
+  "admin/services/daed-next": {
+    "title": "DaeStudio 面板",
+    "order": 31,
+    "action": { "type": "view", "path": "daed-next/main" },
+    "depends": { "acl": ["luci-app-daed-next"] }
+  }
+}

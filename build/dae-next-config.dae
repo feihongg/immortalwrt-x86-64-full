@@ -1,0 +1,15 @@
+global {
+    lan_interface: br-lan
+    wan_interface: auto
+    auto_config_kernel_parameter: true
+    log_level: info
+}
+dns {
+    upstream { local: 'udp://127.0.0.1:53' }
+    routing { request { fallback: local } }
+}
+routing {
+    pname(daestudio-probe) -> must_direct
+    dip(geoip:private) -> must_direct
+    fallback: direct
+}

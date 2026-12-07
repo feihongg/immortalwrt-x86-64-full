@@ -1,0 +1,13 @@
+#!/bin/sh
+case "${ACTION:-}" in ifup|ifupdate|ifdown) ;; *) exit 0 ;; esac
+[ -x /usr/share/honk/management-guard.sh ] || exit 0
+[ -f /etc/honk/config.dae ] || exit 0
+# Package-maintenance transactions retain their existing ownership.
+[ ! -e /etc/.honk-update/journal ] || exit 0
+result=$(/usr/share/honk/management-guard.sh /etc/honk/config.dae 2>/dev/null) || {
+    logger -t honk "management guard update failed; previous configuration retained"
+    exit 1
+}
+if [ "$result" = changed ] && pidof honk-core >/dev/null 2>&1; then
+    /usr/bin/honk-core reload >/dev/null 2>&1 || logger -t honk "management guard reload request failed"
+fi

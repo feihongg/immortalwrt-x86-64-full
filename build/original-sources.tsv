@@ -1,0 +1,7 @@
+immortalwrt	https://github.com/immortalwrt/immortalwrt.git	7e9c221aed5a738a24d2665dc80184a84c9ec595
+builder	https://github.com/nimo7735/immortalwrt-full-builder.git	bcc44e7fd05c61e1b6ad03610afd85e01d6ce4ed
+package/custom-apps/luci-app-lucky	https://github.com/gdy666/luci-app-lucky.git	b07f65c28bb5fa3da1fea4b8af5ce24a1488e79a
+package/custom-apps/openwrt-daede	https://github.com/kenzok8/openwrt-daede.git	cb08e7d2fe6a7709e1352308b2140324bead1fa5
+package/custom-apps/rtp2httpd	https://github.com/stackia/rtp2httpd.git	a54b5ebfbfd7155054900e4dd6e88387053d2160
+package/custom-apps/openwrt-honk	https://github.com/kenzok8/openwrt-honk.git	539792474ea93a72bc89c85dd1a158a901718ca3
+package/custom-apps/luci-app-openclash	https://github.com/vernesong/OpenClash.git	e553e82e01c697aefbe1555261a503f425e00ccd

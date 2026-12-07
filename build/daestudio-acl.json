@@ -1,0 +1,6 @@
+{
+  "luci-app-daed-next": {
+    "description": "DaeStudio panel entry",
+    "read": { "uci": ["dae-next"] }
+  }
+}
