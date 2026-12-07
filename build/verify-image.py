@@ -47,12 +47,17 @@ with raw.open('rb') as f:
     f.seek(offset)
     squash.write_bytes(f.read((used + 4095) // 4096 * 4096))
 rootfs = work / 'rootfs'
-subprocess.run(['unsquashfs', '-no-progress', '-d', str(rootfs), str(squash)], check=True, stdout=subprocess.DEVNULL)
+# Static checks need normal files only. Extracting /dev/console would require
+# root, while the full unmodified image is boot-tested separately in QEMU.
+subprocess.run(['unsquashfs', '-no-progress', '-no-xattrs', '-d', str(rootfs),
+                str(squash), 'etc', 'usr', 'www'], check=True, stdout=subprocess.DEVNULL)
+assert not (rootfs / 'dev').exists(), 'Device nodes must not be extracted for static checks'
 for path in ('usr/share/honk/management-guard.sh', 'usr/share/honk/management-guard.awk',
              'etc/hotplug.d/iface/95-honk-management', 'usr/bin/daed-next', 'usr/bin/dae-next',
              'usr/bin/qemu-ga', 'usr/bin/bandix', 'usr/sbin/tailscale'):
     assert (rootfs / path).exists(), path
-assert hashlib.sha256((rootfs / 'usr/bin/daed-next').read_bytes()).hexdigest() == 'ab8db0691c08551d26defb2ea7f78c3c11a605f54bfecc062c5f1db270192ce7'
+daestudio_hash = hashlib.sha256((rootfs / 'usr/bin/daed-next').read_bytes()).hexdigest()
+assert daestudio_hash == 'ab8db0691c08551d26defb2ea7f78c3c11a605f54bfecc062c5f1db270192ce7', ('DaeStudio binary hash mismatch', daestudio_hash)
 for path in ('www/luci-static/resources/view/firewall/zones.js',
              'www/luci-static/resources/view/turboacc.js'):
     text = (rootfs / path).read_text()
